@@ -27,6 +27,7 @@ def main():
         # Game drawing and update
         screen.fill("black") # Clear the screen with black color
         player.draw(screen) # Draw the player
+        player.update(dt) # Update the player state
         pygame.display.flip() # Update the display
         delta_time = pygame.time.Clock().tick(60) # Limit to 60 FPS
         dt = delta_time / 1000.0 # Convert milliseconds to seconds

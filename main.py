@@ -14,6 +14,15 @@ def main():
     pygame.time.Clock()
     dt = 0
 
+    
+
+    #  groups
+    updatable = pygame.sprite.Group() # for sprites that need to be updated each frame
+    drawable = pygame.sprite.Group() # for sprites that need to be drawn each frame
+
+    # Add player to the groups
+    Player.containers = (updatable, drawable)
+
     # Player setup
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
 
@@ -26,8 +35,10 @@ def main():
         
         # Game drawing and update
         screen.fill("black") # Clear the screen with black color
-        player.draw(screen) # Draw the player
-        player.update(dt) # Update the player state
+
+        for drawable_ in drawable:
+            drawable_.draw(screen) # Draw the player
+        updatable.update(dt) # Update the player state
         pygame.display.flip() # Update the display
         delta_time = pygame.time.Clock().tick(60) # Limit to 60 FPS
         dt = delta_time / 1000.0 # Convert milliseconds to seconds

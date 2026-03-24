@@ -1,4 +1,6 @@
 import pygame
+from asteroid import Asteroid
+from asteroidfield import AsteroidField
 from constants import SCREEN_WIDTH
 from constants import SCREEN_HEIGHT
 from logger import log_state
@@ -19,12 +21,17 @@ def main():
     #  groups
     updatable = pygame.sprite.Group() # for sprites that need to be updated each frame
     drawable = pygame.sprite.Group() # for sprites that need to be drawn each frame
+    asteroids = pygame.sprite.Group() # for asteroids, which are a specific type of sprite
 
     # Add player to the groups
     Player.containers = (updatable, drawable)
+    Asteroid.containers = ( asteroids, updatable, drawable)
+    AsteroidField.containers = (updatable,)
 
     # Player setup
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+    # Asteroid field setup
+    asteroid_field = AsteroidField()
 
     while True:
         log_state()

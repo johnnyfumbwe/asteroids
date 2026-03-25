@@ -20,7 +20,7 @@ class Asteroid(CircleShape):
         self.kill() # Remove the asteroid from all groups
         
         # Only split if the asteroid is large enough
-        if self.radius > ASTEROID_MIN_RADIUS: 
+        if self.radius <= ASTEROID_MIN_RADIUS: 
             return
         
         # Create two smaller asteroids with random velocities

@@ -61,6 +61,14 @@ def main():
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
+        
+        # Check for collisions between shots and asteroids
+        for asteroid in asteroids:
+            for shot in shots:
+                if shot.collides_with(asteroid):
+                    log_event("asteroid_shot")
+                    asteroid.kill() # Remove the asteroid from all groups
+                    shot.kill() # Remove the shot from all groups
 
         pygame.display.flip() # Update the display
         delta_time = pygame.time.Clock().tick(60) # Limit to 60 FPS

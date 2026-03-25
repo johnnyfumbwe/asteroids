@@ -8,6 +8,7 @@ from constants import SCREEN_HEIGHT
 from logger import log_state
 from player import Player
 from logger import log_event
+from shot import Shot
 
 def main():
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
@@ -25,11 +26,14 @@ def main():
     updatable = pygame.sprite.Group() # for sprites that need to be updated each frame
     drawable = pygame.sprite.Group() # for sprites that need to be drawn each frame
     asteroids = pygame.sprite.Group() # for asteroids, which are a specific type of sprite
+    shots = pygame.sprite.Group() # for shots, which are a specific type of sprite
 
     # Add player to the groups
     Player.containers = (updatable, drawable)
     Asteroid.containers = ( asteroids, updatable, drawable)
+    Shot.containers = (shots, updatable, drawable)
     AsteroidField.containers = (updatable,)
+
 
     # Player setup
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)

@@ -1,3 +1,5 @@
+import sys
+
 import pygame
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
@@ -5,6 +7,7 @@ from constants import SCREEN_WIDTH
 from constants import SCREEN_HEIGHT
 from logger import log_state
 from player import Player
+from logger import log_event
 
 def main():
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
@@ -46,6 +49,15 @@ def main():
         for drawable_ in drawable:
             drawable_.draw(screen) # Draw the player
         updatable.update(dt) # Update the player state
+
+        # Check for collisions between player and asteroids
+        # end game if there is a collision
+        for asteroid in asteroids:
+            if player.collides_with(asteroid):
+                log_event("player_hit")
+                print("Game over!")
+                sys.exit()
+
         pygame.display.flip() # Update the display
         delta_time = pygame.time.Clock().tick(60) # Limit to 60 FPS
         dt = delta_time / 1000.0 # Convert milliseconds to seconds
